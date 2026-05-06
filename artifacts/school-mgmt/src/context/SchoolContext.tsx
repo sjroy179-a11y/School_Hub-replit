@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { initStorage, getStorage, setStorage, Homework, Syllabus, Fees, Teacher, Notebook, Attendance, Notice } from "@/lib/storage";
+import { initStorage, getStorage, setStorage, Homework, Syllabus, Fees, Teacher, Notebook, Attendance, Notice, StudentProfile } from "@/lib/storage";
+
+const DEFAULT_PROFILE: StudentProfile = { name: "", className: "", rollNumber: "", section: "", photo: "" };
 
 type SchoolContextType = {
   homework: Homework[];
@@ -16,6 +18,8 @@ type SchoolContextType = {
   setAttendance: (a: Attendance) => void;
   notices: Notice[];
   setNotices: (n: Notice[]) => void;
+  profile: StudentProfile;
+  setProfile: (p: StudentProfile) => void;
   isAdmin: boolean;
   setIsAdmin: (val: boolean) => void;
 };
@@ -30,6 +34,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
   const [notebooks, _setNotebooks] = useState<Notebook[]>([]);
   const [attendance, _setAttendance] = useState<Attendance>({});
   const [notices, _setNotices] = useState<Notice[]>([]);
+  const [profile, _setProfile] = useState<StudentProfile>(DEFAULT_PROFILE);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
@@ -42,6 +47,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
     _setNotebooks(getStorage("school_notebooks") || []);
     _setAttendance(getStorage("school_attendance") || {});
     _setNotices(getStorage("school_notices") || []);
+    _setProfile(getStorage("school_profile") || DEFAULT_PROFILE);
     setIsAdmin(sessionStorage.getItem("admin_session") === "true");
     setLoaded(true);
   }, []);
@@ -53,6 +59,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
   const setNotebooks = (data: Notebook[]) => { _setNotebooks(data); setStorage("school_notebooks", data); };
   const setAttendance = (data: Attendance) => { _setAttendance(data); setStorage("school_attendance", data); };
   const setNotices = (data: Notice[]) => { _setNotices(data); setStorage("school_notices", data); };
+  const setProfile = (data: StudentProfile) => { _setProfile(data); setStorage("school_profile", data); };
 
   if (!loaded) return null;
 
@@ -60,7 +67,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
     <SchoolContext.Provider value={{
       homework, setHomework, syllabus, setSyllabus, fees, setFees,
       teachers, setTeachers, notebooks, setNotebooks, attendance, setAttendance,
-      notices, setNotices, isAdmin, setIsAdmin
+      notices, setNotices, profile, setProfile, isAdmin, setIsAdmin
     }}>
       {children}
     </SchoolContext.Provider>

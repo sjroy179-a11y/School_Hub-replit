@@ -5,7 +5,7 @@ import { BookOpen, CheckCircle, DollarSign, Bell, TrendingUp, Calendar } from "l
 import { Link } from "wouter";
 
 export default function Dashboard() {
-  const { homework, fees, notices, attendance, notebooks, syllabus } = useSchool();
+  const { homework, fees, notices, attendance, notebooks, syllabus, profile } = useSchool();
 
   const today = new Date().toISOString().split("T")[0];
   const todayHomework = homework.filter(
@@ -34,8 +34,17 @@ export default function Dashboard() {
   return (
     <div className="p-8 max-w-5xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-foreground">Welcome back</h1>
-        <p className="text-muted-foreground mt-1">Here's what's happening today — {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+        <h1 className="text-3xl font-bold text-foreground">
+          Welcome back{profile.name ? `, ${profile.name.split(" ")[0]}` : ""}
+        </h1>
+        <div className="flex items-center gap-3 mt-1 flex-wrap">
+          <p className="text-muted-foreground">{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+          {(profile.className || profile.section || profile.rollNumber) && (
+            <span className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
+              {[profile.className, profile.section && `Sec ${profile.section}`, profile.rollNumber && `Roll ${profile.rollNumber}`].filter(Boolean).join(" · ")}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">

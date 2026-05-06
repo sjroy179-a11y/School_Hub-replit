@@ -17,6 +17,7 @@ import Fees from "@/pages/student/fees";
 import Teachers from "@/pages/student/teachers";
 import Notebooks from "@/pages/student/notebooks";
 import Attendance from "@/pages/student/attendance";
+import Profile from "@/pages/student/profile";
 
 // Admin Pages
 import AdminLogin from "@/pages/admin/login";
@@ -62,6 +63,9 @@ function Router() {
       </Route>
       <Route path="/attendance">
         <MainLayout><Attendance /></MainLayout>
+      </Route>
+      <Route path="/profile">
+        <MainLayout><Profile /></MainLayout>
       </Route>
 
       {/* Admin Login */}

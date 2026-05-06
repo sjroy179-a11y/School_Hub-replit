@@ -56,6 +56,14 @@ export type Notice = {
   date: string;
 };
 
+export type StudentProfile = {
+  name: string;
+  className: string;
+  rollNumber: string;
+  section: string;
+  photo: string;
+};
+
 const SEED_HOMEWORK: Homework[] = [
   { id: "1", subject: "Math", description: "Complete Algebra Exercise 4.2 — Questions 1 to 15", dueDate: "2026-05-12", postedDate: "2026-05-06" },
   { id: "2", subject: "Science", description: "Read Chapter 3: Force and Motion — summarise key points", dueDate: "2026-05-13", postedDate: "2026-05-06" },
